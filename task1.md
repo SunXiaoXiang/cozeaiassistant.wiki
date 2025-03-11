@@ -39,17 +39,17 @@ Coze 的优势：
 完成后，我又重新建立一个
 1. 想通过创建的时候就指定男声，是不是就可以不用选“音色设置”了？
 
-![[Pasted image 20250311234245.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task1/01.png)
 
 2. 结果发现，还可以更智能优化，至少提示词明确要语音，但他还是没设置。
-![[Pasted image 20250311234456.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task1/02.png)
 
 3. 之前的 1 分钟快速，采用原始提示词（已经很棒了），但是这个版本我修改了下，想让他更像 GuRu 的风格。
 
-![[Pasted image 20250311234743.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task1/03.png)
 
 3. 更新后的提示词如下：
-![[Pasted image 20250311234824.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task1/04.png)
 
 4. 没有更新其他的部分，发布
 
