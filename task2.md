@@ -41,14 +41,14 @@ https://www.coze.cn/store/agent/7481294713917243404?bot_id=true
 
 可以通过自己编写文字，让 ai 协助你优化 prompt。
 
-![[Pasted image 20250313221118.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/01.png)
 
 在人设和回复逻辑的部分，还可以参考教程，再次通过AI 优化（点击🌟）
-![[Pasted image 20250313221409.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/02.png)
 
 ### 5. 调试并发布，试试看
 
-![[Pasted image 20250313221600.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/03.png)
 
 
 ### 6. 试试别的智能体
@@ -63,9 +63,9 @@ coze 在模型选择中有很多中选择，有“高级”意味着要开通 co
 2. 四种模式（精确、平衡、创意、自定义）对于生成随机性是从低到高，自定义可以自由定义。但是 Top P 部分模型也没有。豆包 工具调用这个模型有。
 3. 尝试比较了随机性 1 和 0.7 的区别，尝试了 Top P 0.7 和 0.4 的区别
 
-![[Pasted image 20250314002857.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/04.png)
 
-![[Pasted image 20250314003014.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/05.png)
 
 随机性 1 的更活泼，用词造句重复性低。
 Top P 越大，用词用大胆，越小，感觉越八股文，越常见，用词也也少。
@@ -78,14 +78,14 @@ Top P 越大，用词用大胆，越小，感觉越八股文，越常见，用�
 
 同样的输入，并不是最大回复越小的回复越短，有一定大随机性。
 但是从 token 使用成本上看，越小的越能节省 token，因为他不会过长的输出。
-![[Pasted image 20250314003148.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/06.png)
 
-![[Pasted image 20250314003653.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/07.png)
 
 ### 9. 更新 bingsearch 插件，试试可以网络搜素啦
 1. 在“技能”中，选择插件，选择 bingsearch 插件，并尝试可以在线搜新闻了
 
-![[Pasted image 20250314003906.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/08.png)
 
 ### 11. 更新触发器，在飞书中试试看他的定时触发效果
 
@@ -101,7 +101,7 @@ https://www.coze.cn/open/docs/guides/publish_to_feishu
 6. 在飞书中可以定时发布啦
 
 
-![[Pasted image 20250314001912.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/09.png)
 
 
 ### 12 更新知识，为他添加文本知识
@@ -110,16 +110,16 @@ https://www.coze.cn/open/docs/guides/publish_to_feishu
 2. 将文本上传，并 下一步，直至Embedding完成
 3. 对话，发现文本知识已经在对话中被使用
 
-![[Pasted image 20250313234024.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/10.png)
 
 ### 13 长期知识
 1. 删除知识库，防止干扰
 2. 将小雨的名字输入，并强调 一定要记住等类似语句
 3. 重启对话，问我是谁，准确回答
 
-![[Pasted image 20250314004303.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/11.png)
 bot 有点智力不足的样子，当问我是谁，我家在哪里，忘记提示我第二个问题的答案。
-![[Pasted image 20250314004354.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/12.png)
 变换问题后，第一个问题，他光顾着安慰了，都忘记回答了。后面我变换了问题，他从长期记忆中回答了我。
 
 说明长期记忆有，还需要 user prompt 的好的提问，或许 bot 不够智能，但是我们的问题可以更加技巧一点。
@@ -131,16 +131,16 @@ bot 有点智力不足的样子，当问我是谁，我家在哪里，忘记提�
 2. “背景图片”中添加，并上传这个图片
 3. 效果如下：
 
-![[Pasted image 20250313234845.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/13.png)
 
 ## 健康饮食 bot
 
 ### 1. 创建健康饮食 bot
-![[Pasted image 20250314004759.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/14.png)
 
 ### 2. 人设和回复逻辑 prompt
 
-![[Pasted image 20250314005133.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/15.png)
 
 ```markdowm
 # 角色
@@ -186,28 +186,28 @@ bot 有点智力不足的样子，当问我是谁，我家在哪里，忘记提�
 ```
 
 3. 选择豆包视觉理解 pro模型，选择平衡模式
-![[Pasted image 20250314011346.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/16.png)
 4. 插件，启用 bingwebsearch
 5. 启用知识库，将卫生部刚发布的健康饮食标准导入（因是 pdf 的，现做 pdf 转 txt）
-![[Pasted image 20250314012702.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/17.png)
 6. 启用长期记忆，启用 prompt（当输入用户信息和菜谱，可以通过长期记忆指令，将这些当做知识存下来）
-![[Pasted image 20250314012748.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/18.png)
 
 7. 开场白，添加必要的开场白和问题指引
-![[Pasted image 20250314013052.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/19.png)
 
  8. 测试交互（输入基本信息和健康状况）获得健康饮食的建议
-![[Pasted image 20250314011204.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/20.png)
 
 9. 测试交互（当输入符合要求的健康餐的图片）
-![[Pasted image 20250314010801.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/21.png)
 
 10. 测试交互（当输入不符合要求的不太健康餐的图片）
-![[Pasted image 20250314011052.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/22.png)
 
 11. 测试交互（当输入在不符合就餐习惯的时候，用不符合要求的不健康餐的图片）
-![[Pasted image 20250314011142.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/23.png)
 
 12. 最后添加一个背景图。
 
-![[Pasted image 20250314013810.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task2/24.png)
