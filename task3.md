@@ -22,7 +22,7 @@ https://www.coze.cn/template/agent/7416591175999602699 ）
 虽然这些信息可以通过多轮对话来收集，但由于对话轮数的限制，个性化信息无法被长期记住和保存。这时就需要启用长期记忆功能来记录和调用用户的个性化信息。长期记忆开启后，会自动存储用户的个性化信息。
 在工作流中，通过长期记忆节点可以获取机器人记住的用户偏好、个人资料等信息，让工作流的执行结果更具个性化。
 
-![[Pasted image 20250317003601.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/01.png)
 
 ## 2. 大模型 节点
 
@@ -55,12 +55,12 @@ https://www.coze.cn/template/agent/7416591175999602699 ）
 4. 不要使用括号表示心理活动和动作，在对话中不要使用任何括号
 ```
 大模型的设置项
-![[Pasted image 20250317004935.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/02.png)
 
 测试该节点
 很重要，每一步都测试执行，后续工作流就不会有问题。
 
-![[Pasted image 20250317004456.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/03.png)
 
 复制输出到文本，并保存（下一个节点有用）
 
@@ -75,13 +75,13 @@ https://www.coze.cn/template/agent/7416591175999602699 ）
 风格符可以将长句分隔为多个短句子，更像人类的聊天方式。
 
 具体设置如：
-![[Pasted image 20250317005510.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/04.png)
 
 测试该节点
 输入：可以将大模型的测试输出的文本，复制到这里
 复制输出到文本，并保存（下一个节点有用）
 
-![[Pasted image 20250317005816.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/05.png)
 
 ## 4 代码节点
 
@@ -120,12 +120,12 @@ async function main({ params }: Args): Promise<Output> {
 
 
 代码设置如下：
-![[Pasted image 20250317013323.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/06.png)
 
 测试该节点
 输入：可以将大模型的测试输出的文本，复制到这里
 复制输出到文本，并保存（下一个节点有用）
-![[Pasted image 20250317013256.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/07.png)
 
 ## 5 循环 节点
 
@@ -137,13 +137,13 @@ async function main({ params }: Args): Promise<Output> {
 循环数组： input    [str]      代码 - arr
 输出：output         代码_1     Array < Object >
 
-![[Pasted image 20250317014225.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/08.png)
 
 ## 6 循环体节点
 
  循环体是最重要的执行步骤，可以依次按照要求添加步骤。
 
-![[Pasted image 20250317014629.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/09.png)
 
 ### 6.1 选择器节点
 
@@ -153,11 +153,11 @@ async function main({ params }: Args): Promise<Output> {
 否则如果 就是 elif 
 否则 else
 
-![[Pasted image 20250317014807.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/10.png)
 
 ### 6.2 输出节点
 
-![[Pasted image 20250317014947.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/11.png)
 
 ### 6.3 代码_1 节点
 
@@ -181,7 +181,7 @@ async def main(args: Args) -> Output:
   return ret
 ```
 
-![[Pasted image 20250317015036.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/12.png)
 
 将循环和最终节点连接完成。
 
