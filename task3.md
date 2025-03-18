@@ -165,25 +165,133 @@ async function main({ params }: Args): Promise<Output> {
 代码是python的，教程中漏注明了。
 
 ```python
+# 导入所需模块
 import time
 import random
 
 async def main(args: Args) -> Output:
-	params = args.params
-
-# 构建输出对象
-
-	ret: Output = {
-		"output": params['input']
-	}
-
-  time.sleep(random.random() * 1.5 + 0.7)
-  return ret
+   # 获取传入的参数
+   params = args.params
+   
+   # 构造返回值字典,将input参数的值传给output
+   ret: Output = {
+       "output": params['input'],
+   }
+   
+   # 添加随机延时(0.7-2.2秒)
+   # random.random()生成0-1的随机数
+   time.sleep(random.random() * 1.5 + 0.7)
+   
+   return ret
 ```
 
 ![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/12.png)
 
 将循环和最终节点连接完成。
+
+
+
+![[Pasted image 20250318062643.png]]
+
+# 节点模块跟着做（聊天机器人，添加表情包）
+
+## 1. 知识库
+
+1. 在资源库中添加知识库，选择图片，上传资料图片。
+2. 在大模型节点后添加“知识库检索”节点
+3. Query 选择 大模型的 output
+4. 知识库 选择 我们新建的知识库，注意召回数量和匹配度，如果匹配度太高，有可能找不到图片，第一次就发生了这种情况，降低了会匹配到适合的图片，这时候就要注意召回数量，有可能是多个的，为了后续代码处理简单，这里召回数量选 1
+
+知识库检索 的设置页面
+![[Pasted image 20250318084019.png]]
+测试一下，确认有图片正确被召回
+outputList 是一个数组，内含一个对象，
+这个对象包含"output"键，其值是：
+- 一个图片标签（<img>），链接指向一个存储在 [oceancloudapi.com](https://lf3-appstore-sign.oceancloudapi.com/ocean-cloud-tos/FileBizType.BIZ_BOT_DATASET/3046123432840397_1741792115652745816_FIxwvOxHsT.jpg?lk3s=61a3dea3&x-expires=1744384715&x-signature=Lu0%2F4M6hWsX%2BdZZn20cwI%2B0SHHo%3D) 的图片
+- 一段描述文本，描述了图片内容
+![[Pasted image 20250318084002.png]]
+## 2. 代码 2 
+
+代码的输入 input str 知识库检索 - outputList（这里要注意，不要选择 output，outputList 是一个列表，output 只是一个）
+代码的输出 output string
+          output1 boolean
+一个是存放图片的位置，一个是存放是否有图片
+
+![[Pasted image 20250318092037.png]]
+
+```JavaScript
+// 定义输入参数的接口类型
+interface Args {
+   params: {
+       // input是一个数组，数组中每个元素都是一个包含output字符串的对象
+       input: Array<{
+           output: string;
+       }>;
+   };
+}
+
+// 定义输出结果的接口类型
+interface Output {
+   output1: boolean;  // 标记是否成功提取URL的必需布尔值
+   output?: string;   // 可选的输出字符串(提取的URL)
+}
+
+// 主函数:接收Args类型的参数,返回Promise<Output>类型的结果
+async function main({ params }: Args): Promise<Output> {
+   // 空值检查: 如果params.input不存在或为空数组,返回失败标记
+   if (!params?.input || params.input.length === 0) {
+       return { output1: false };
+   }
+
+   // 随机选择处理:
+   const inputArray = params.input;
+   // 生成一个随机索引,范围是0到数组长度-1
+   const randomIndex = Math.floor(Math.random() * inputArray.length);
+   // 使用随机索引从数组中获取一个元素
+   const randomInput = inputArray[randomIndex];
+
+   // 输入验证:确保选中的元素是合法的且包含string类型的output属性
+   if (!randomInput || typeof randomInput.output !== 'string') {
+       return { output1: false };
+   }
+
+   // 图片URL提取:
+   // 定义正则表达式模式,用于匹配HTML中的img标签的src属性
+   const regex = /<img\s+src="([^"]+)"/;
+   // 使用正则表达式在输入字符串中查找匹配
+   const matchResult = randomInput.output.match(regex);
+
+   // 结果处理:
+   if (matchResult !== null && matchResult[1]) {
+       // 如果成功匹配到URL,返回URL和成功标记
+       return { 
+           output: matchResult[1], // 提取的URL
+           output1: true          // 成功标记
+       };
+   } else {
+       // 如果未匹配到URL,仅返回失败标记
+       return { output1: false };
+   }
+}
+```
+
+## 3. 选择器
+
+在上一个节点后添加一个选择器，并设置 output1 = false 的条件，既满足这个条件走 true 节点，否则走 false 节点。
+
+## 4. 输出
+输出
+选择器为 true，就是前一个节点 output1 为 false ，就是没有图片，我们将链接到原来的结束节点
+选择器为 false，就是前一个节点 output1 为 true，有图片，我们通过
+![emo]{{output}} 输出图片
+
+这里有两个建议
+1. 前面的选择器可以用 output1=true 为条件，然后选择器节点第一个节点为 true 接一个输出节点
+2. 前面的选择器第二个节点为 false，可以接原来的结束
+3. 上面这样逻辑顺一点，不会太乱
+
+输出的 emo 比图片小，所以表情不太全，deepseek 也不知道怎么操作
+尝试了 height 150px ，=150px 好像都不起作用。
 
 这一版本的
 智能体的地址：
