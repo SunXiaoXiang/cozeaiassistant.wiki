@@ -53,32 +53,33 @@
 ```
 6. 添加输出（和用户提示词一致，添加 output 和 lang 的输出变量，都是 str）
 
-![[Pasted image 20250318135419.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/01.png)
+
  6. 结束节点，添加输出变量（和用户提示词中一致）。并将它和大模型的 output 和 lang 一致
 ![[Pasted image 20250318135652.png]]
 
 测试运行工作流，成功，lang 是认出是日语，output 是中文的译文。
-![[Pasted image 20250318140022.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/02.png)
 
 ## 创建用户界面
 按照教程类似的做法，可以完成，自己有一些弯路，记录一下
 1. text 在我这里默认的默认是相对定位，有时候他就是在中间，不是在我拖动释放的地方，不清楚为什么，有时候正常，有时候不正常，后续我换了相对定位，直接拖动定位了。
 2. 下拉控件，注意选项名称和选项值，选项名称影响 UI 展现，选项值影响事件调用的。
 3. 放置错空间，可以在左侧 结构 选择垃圾桶，删除
-![[Pasted image 20250318140800.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/03.png)
 4. 按钮可以通过相对位置改变放置位置。
 5. 教程上有一个小错误，翻译结果 markdow 配置内容 应该是 ### 翻译结果 {{rendering.data.output}}  教程上动图看着是 rendering.data
 6. 最终执行的结果再看和最开始的设计是否一致
 7. 先完成再完美，离成功更近一点
 测试运行结果
 
-![[Pasted image 20250318141221.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/04.png)
 
-![[Pasted image 20250318141420.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/05.png)
 也还有不完美的例子，比如藏语 ，不知道为什么译文不对。
-![[Pasted image 20250318141313.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/06.png)
 
-![[Pasted image 20250318115233.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task4/07.png)
 
 发布（注意版本号，重复不让发，注意渠道），完成应用部分的第二个例子。
 
