@@ -143,7 +143,6 @@ async function main({ params }: Args): Promise<Output> {
 
  循环体是最重要的执行步骤，可以依次按照要求添加步骤。
 
-![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/09.png)
 
 ### 6.1 选择器节点
 
