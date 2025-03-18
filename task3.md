@@ -191,7 +191,7 @@ async def main(args: Args) -> Output:
 
 
 
-![[Pasted image 20250318062643.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/13.png)
 
 # 节点模块跟着做（聊天机器人，添加表情包）
 
@@ -203,13 +203,13 @@ async def main(args: Args) -> Output:
 4. 知识库 选择 我们新建的知识库，注意召回数量和匹配度，如果匹配度太高，有可能找不到图片，第一次就发生了这种情况，降低了会匹配到适合的图片，这时候就要注意召回数量，有可能是多个的，为了后续代码处理简单，这里召回数量选 1
 
 知识库检索 的设置页面
-![[Pasted image 20250318084019.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/14.png)
 测试一下，确认有图片正确被召回
 outputList 是一个数组，内含一个对象，
 这个对象包含"output"键，其值是：
 - 一个图片标签（<img>），链接指向一个存储在 [oceancloudapi.com](https://lf3-appstore-sign.oceancloudapi.com/ocean-cloud-tos/FileBizType.BIZ_BOT_DATASET/3046123432840397_1741792115652745816_FIxwvOxHsT.jpg?lk3s=61a3dea3&x-expires=1744384715&x-signature=Lu0%2F4M6hWsX%2BdZZn20cwI%2B0SHHo%3D) 的图片
 - 一段描述文本，描述了图片内容
-![[Pasted image 20250318084002.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/15.png)
 ## 2. 代码 2 
 
 代码的输入 input str 知识库检索 - outputList（这里要注意，不要选择 output，outputList 是一个列表，output 只是一个）
@@ -217,7 +217,7 @@ outputList 是一个数组，内含一个对象，
           output1 boolean
 一个是存放图片的位置，一个是存放是否有图片
 
-![[Pasted image 20250318092037.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/15.png)
 
 ```JavaScript
 // 定义输入参数的接口类型
