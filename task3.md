@@ -190,7 +190,7 @@ async def main(args: Args) -> Output:
 
 
 
-![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/13.png)
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task3/16.png)
 
 # 节点模块跟着做（聊天机器人，添加表情包）
 
