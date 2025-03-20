@@ -17,6 +17,5 @@ coze的发布大体分为三类：1. 官方渠道发布；2. 自定义渠道发�
 
 在微信中搜索小微智能体，添加 token，找到自己的智能体，可以发布啦。分享给你的好友。让他们也欢乐起来。
 用一张图结束这段 2 周的学习。
-
-![[Pasted image 20250320234958.png]]
+![](https://github.com/SunXiaoXiang/cozeaiassistant/blob/main/imgs/task5/Pasted%20image%2020250320234958.png)
 
